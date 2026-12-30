@@ -66,24 +66,33 @@ end
 if zemin < #D.yerler * 0.8 then
 	not_(`arazi eksik: {zemin}/{#D.yerler} yerin zemini var`)
 end
+-- Sunucuda oyuncu yok; oyun, yakınında oyuncu olmayan yaratığı bilerek siler.
+-- Bu yüzden doğar doğmaz sayılır ve düşünme adımı burada elle işletilir.
+local canli = 0
 dene("yaratık", function()
 	local Y = require(SSS.Sunucu.Yaratik)
-	local B = require(RS.Ortak.Veri.Canavarlar)
-	local i = 0
-	for ad in B do
-		i += 1
+	local l = {}
+	for ad in require(RS.Ortak.Veri.Canavarlar) do
+		local i = #l + 1
 		local x, z = D.yer.home.x + 170 + i * 9, D.yer.home.z + (i % 5) * 9
-		Y.dogur(ad, Vector3.new(x, D.yukseklik(x, z) + 3, z))
-		if i >= 12 then
-			break
+		table.insert(l, Y.dogur(ad, Vector3.new(x, D.yukseklik(x, z) + 3, z)))
+	end
+	for _, e in l do
+		if e.part.Parent == workspace.Canlilar then
+			canli += 1
 		end
+		for _ = 1, 60 do
+			Y.dusun(e, 1 / 30)
+		end
+		if math.abs(e.p.Y - D.yukseklik(e.p.X, e.p.Z)) > 20 then
+			not_(`{e.tur} zeminde durmuyor: y {math.floor(e.p.Y)}`)
+		end
+	end
+	if canli < #l then
+		not_(`yaratıklar doğmadı: {canli}/{#l}`)
 	end
 end)
 task.wait(6)
-local canli = #workspace.Canlilar:GetChildren()
-if canli < 5 then
-	not_("yaratıklar doğmadı: " .. canli)
-end
 bag:Disconnect()
 print(`[duman] kuruluş {math.floor(kurulus * 10) / 10} sn, parça {n}, zemin {zemin}/{#D.yerler}, canlı {canli}, sorun {#sorun}`)
 return { kurulus = kurulus, parca = n, zemin = zemin, yer = #D.yerler, canli = canli, sorun = sorun, bellek = game:GetService("Stats"):GetTotalMemoryUsageMb() }
