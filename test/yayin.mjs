@@ -21,7 +21,7 @@ const srv = http.createServer(async (q, s) => {
   }
   if (u.startsWith('/assets/v1/operations/')) return j(200, { path: u.slice(11), done: true, response: { assetId: String(++durum.id), path: `assets/${durum.id}`, revisionId: '7' } });
   if (u === '/assets/v1/assets/8881' && q.method === 'PATCH') {
-    if (/updateMask/.test(q.url)) { durum[q.url.split('=')[1]] = JSON.parse(metin.match(/name="request"\r\n\r\n([\s\S]*?)\r\n--/)[1]); return j(200, { path: 'operations/x', done: true }); }
+    if (/updateMask/.test(q.url)) { durum[decodeURIComponent(q.url.split('=')[1])] = JSON.parse(metin.match(/name="request"\r\n\r\n([\s\S]*?)\r\n--/)[1]); return j(200, { path: 'operations/x', done: true }); }
     if (!durum.ilkYayin) return j(403, { message: 'yok' });
     const r = JSON.parse(metin.match(/name="request"\r\n\r\n([\s\S]*?)\r\n--/)[1]); assert.deepEqual(r, { assetId: 8881, assetType: 'Place', published: true });
     return j(200, { path: 'operations/yayin' });
