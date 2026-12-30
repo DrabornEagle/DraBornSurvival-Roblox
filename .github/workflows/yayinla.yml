@@ -1,0 +1,103 @@
+name: Roblox'a yayınla
+
+on:
+  push:
+    paths:
+      - 'src/**'
+      - 'gorsel/**'
+      - 'ses/**'
+      - 'default.project.json'
+      - 'araclar/yayinla.mjs'
+      - 'araclar/tanitim.json'
+      - 'test/duman.luau'
+      - '.github/workflows/yayinla.yml'
+  workflow_dispatch:
+    inputs:
+      herkese_ac:
+        description: 'Yayından sonra oyunu herkese aç'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roblox-yayin
+  cancel-in-progress: false
+
+env:
+  ROJO: 7.6.1
+
+jobs:
+  yayinla:
+    name: Oluştur, yükle, yayınla, sına
+    # Yalnız ana dal yayınlanır
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Anahtar var mı?
+        id: anahtar
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+        run: |
+          if [ -n "$ROBLOX_API_KEY" ]; then echo "var=evet" >> "$GITHUB_OUTPUT"; else
+            echo "::notice::ROBLOX_API_KEY henüz eklenmemiş. REHBER.md dosyasındaki adımları uygula, sonra bu işi yeniden çalıştır."
+            echo "🔑 **ROBLOX_API_KEY** adlı GitHub Secret henüz yok. REHBER.md dosyasındaki adımları uygulayıp bu işi yeniden çalıştır." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Rojo'yu indir ve oyunu derle
+        run: |
+          curl -fsSL --retry 4 -o rojo.zip "https://github.com/rojo-rbx/rojo/releases/download/v$ROJO/rojo-$ROJO-linux-x86_64.zip"
+          mkdir -p "$RUNNER_TEMP/arac" && unzip -qo rojo.zip -d "$RUNNER_TEMP/arac" && rm rojo.zip
+          chmod +x "$RUNNER_TEMP/arac/rojo" && echo "$RUNNER_TEMP/arac" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/arac/rojo" build default.project.json -o "$RUNNER_TEMP/deneme.rbxl"
+
+      - name: Anahtarı denetle, oyun yoksa oluştur
+        if: steps.anahtar.outputs.var == 'evet'
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+        run: node araclar/yayinla.mjs hazirla
+
+      # Oyun kimliği hemen depoya yazılır; sonraki adım düşse bile ikinci bir oyun açılmaz
+      - name: Oyun kimliğini depoya yaz
+        if: steps.anahtar.outputs.var == 'evet'
+        run: bash araclar/kimlik-yaz.sh "Roblox oyun kimliği"
+
+      - name: Görsel ve sesleri yükle
+        if: steps.anahtar.outputs.var == 'evet'
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+        run: node araclar/yayinla.mjs varliklar
+
+      - name: Varlık kimliklerini depoya yaz
+        if: always() && steps.anahtar.outputs.var == 'evet'
+        run: bash araclar/kimlik-yaz.sh "Roblox varlık kimlikleri"
+
+      - name: Oyunu derle ve yayınla
+        if: steps.anahtar.outputs.var == 'evet'
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+        run: |
+          rojo build default.project.json -o "$RUNNER_TEMP/oyun.rbxl"
+          node araclar/yayinla.mjs yayinla "$RUNNER_TEMP/oyun.rbxl"
+
+      - name: Sürümü depoya yaz
+        if: always() && steps.anahtar.outputs.var == 'evet'
+        run: bash araclar/kimlik-yaz.sh "Roblox sürüm bilgisi"
+
+      - name: Roblox motorunda sına
+        if: steps.anahtar.outputs.var == 'evet'
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+        run: node araclar/yayinla.mjs dene
+
+      - name: Herkese aç
+        if: steps.anahtar.outputs.var == 'evet' && (github.event_name == 'push' || inputs.herkese_ac)
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+        run: node araclar/yayinla.mjs ac

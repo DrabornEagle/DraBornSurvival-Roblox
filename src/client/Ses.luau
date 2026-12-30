@@ -5,7 +5,8 @@ local TS = game:GetService("TweenService")
 local I = require(script.Parent:WaitForChild("Ist") :: ModuleScript) :: any
 local Ikonlar = require(game:GetService("ReplicatedStorage"):WaitForChild("Ortak"):WaitForChild("Veri"):WaitForChild("Ikonlar") :: ModuleScript) :: any
 local S = {}
-local V = I.Varlik.ses
+local V = I.Varlik.ses -- paket adı → rbxassetid
+local BOLGE = require(game:GetService("ReplicatedStorage"):WaitForChild("Ortak"):WaitForChild("Veri"):WaitForChild("Sesler") :: ModuleScript) :: any -- ad → { paket, başlangıç, süre }
 local BOL = Ikonlar.ses :: { [string]: { number } }
 local muzikG = Instance.new("SoundGroup")
 muzikG.Name = "Muzik"
@@ -49,12 +50,12 @@ ISIK.Parent = workspace
 
 local function hazirla(ad: string): (string?, NumberRange?, number, number)
 	ad = ESAD[ad] or ad
-	if V.sfx and V.sfx ~= "" then
+	if V.efekt and V.efekt ~= "" then
 		local l = TUR[ad]
 		local k = if l then l[math.random(1, #l)] else ad
 		local b = BOL[k]
 		if b then
-			return V.sfx, NumberRange.new(b[1], b[1] + b[2]), 1, 0.8
+			return V.efekt, NumberRange.new(b[1], b[1] + b[2]), 1, 0.8
 		end
 	end
 	local y = YEDEK[ad] or YEDEK[(ad:gsub("%d$", ""))]
@@ -123,7 +124,8 @@ local function sound(k: string): Sound?
 	if s then
 		return s
 	end
-	local id = V[k]
+	local b = BOLGE[k]
+	local id = b and V[b[1]]
 	if not id or id == "" then
 		return nil
 	end
@@ -131,6 +133,9 @@ local function sound(k: string): Sound?
 	n.Name = k
 	n.SoundId = id
 	n.Looped = true
+	n.PlaybackRegionsEnabled = true
+	n.PlaybackRegion = NumberRange.new(b[2], b[2] + b[3])
+	n.LoopRegion = NumberRange.new(b[2], b[2] + b[3])
 	n.Volume = 0
 	n.SoundGroup = muzikG
 	n.Parent = muzikG
