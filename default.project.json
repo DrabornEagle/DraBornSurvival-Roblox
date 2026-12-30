@@ -36,7 +36,7 @@
       "$properties": {
         "StreamingEnabled": true,
         "StreamingMinRadius": 192,
-        "StreamingTargetRadius": 900,
+        "StreamingTargetRadius": 768,
         "FallenPartsDestroyHeight": -600,
         "Gravity": 150
       },

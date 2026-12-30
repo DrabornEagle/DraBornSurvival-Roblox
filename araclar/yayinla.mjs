@@ -119,8 +119,8 @@ async function hazirla() {
 }
 
 // ── 2. görsel ve sesler ──
-const TUR = { '.png': ['Image', 'image/png'], '.ogg': ['Audio', 'audio/ogg'] };
-const SIRA = ['gorsel/ikon.png', 'gorsel/kapak.png', 'gorsel/logo.png', 'gorsel/dugme.png', 'gorsel/yetenek.png', 'gorsel/harita.png', 'gorsel/esya1.png', 'gorsel/esya2.png', 'gorsel/esya3.png', 'gorsel/esya4.png', 'ses/efekt.ogg', 'ses/muzik1.ogg', 'ses/muzik2.ogg', 'ses/muzik3.ogg', 'ses/muzik4.ogg'];
+const TUR = { '.png': ['Image', 'image/png'], '.jpg': ['Image', 'image/jpeg'], '.ogg': ['Audio', 'audio/ogg'] };
+const SIRA = ['gorsel/ikon.png', 'gorsel/kapak.jpg', 'gorsel/logo.png', 'gorsel/dugme.png', 'gorsel/yetenek.png', 'gorsel/harita.png', 'gorsel/esya1.png', 'gorsel/esya2.png', 'gorsel/esya3.png', 'gorsel/esya4.png', 'gorsel/tanitim_dev.jpg', 'gorsel/tanitim_koy.jpg', 'gorsel/tanitim_tren.jpg', 'gorsel/tanitim_buz.jpg', 'gorsel/tanitim_ev.jpg', 'ses/efekt.ogg', 'ses/muzik1.ogg', 'ses/muzik2.ogg', 'ses/muzik3.ogg', 'ses/muzik4.ogg'];
 async function yukle(dosya) {
   const ham = fs.readFileSync(path.join(KOK, dosya));
   const ozet = crypto.createHash('sha256').update(ham).digest('hex').slice(0, 16);
@@ -145,9 +145,9 @@ async function yukle(dosya) {
 }
 function varlikYaz() {
   const id = (d) => (k.varliklar[d]?.id ? 'rbxassetid://' + k.varliklar[d].id : '');
-  const v = { esya: [1, 2, 3, 4].map((i) => id(`gorsel/esya${i}.png`)), yetenek: '', dugme: '', harita: '', kapak: '', logo: '', ses: {} };
+  const v = { esya: [1, 2, 3, 4].map((i) => id(`gorsel/esya${i}.png`)), yetenek: '', dugme: '', harita: '', logo: '', ses: {} };
   if (v.esya.some((x) => !x)) v.esya = [];
-  for (const a of ['yetenek', 'dugme', 'harita', 'kapak', 'logo']) v[a] = id(`gorsel/${a}.png`);
+  for (const a of ['yetenek', 'dugme', 'harita', 'logo']) v[a] = id(`gorsel/${a}.png`);
   for (const d of SIRA) if (d.startsWith('ses/') && id(d)) v.ses[path.basename(d, '.ogg')] = id(d);
   yaz(VARLIK, v);
 }
@@ -199,11 +199,13 @@ async function yayinla(dosya) {
   const b = oku(path.join(KOK, 'araclar/tanitim.json'), {});
   await istege('Ad ve açıklama', () => istek('PATCH', `/cloud/v2/universes/${k.universeId}/places/${k.placeId}?updateMask=displayName,description`, { json: { displayName: b.ad, description: b.aciklama.join('\n') } }), 'universe.place (write)');
   await istege('Sunucu kişi sayısı', () => istek('PATCH', `/cloud/v2/universes/${k.universeId}/places/${k.placeId}?updateMask=serverSize`, { json: { serverSize: b.kisi } }), 'universe.place (write)');
-  await istege('Cihaz ayarları', () => istek('PATCH', `/cloud/v2/universes/${k.universeId}?updateMask=desktopEnabled,mobileEnabled,tabletEnabled,consoleEnabled,vrEnabled`, { json: { desktopEnabled: true, mobileEnabled: true, tabletEnabled: true, consoleEnabled: true, vrEnabled: false } }), 'universe (write)');
+  await istege('Cihaz ayarları', () => istek('PATCH', `/cloud/v2/universes/${k.universeId}?updateMask=desktopEnabled,mobileEnabled,tabletEnabled,consoleEnabled,vrEnabled`, { json: { desktopEnabled: true, mobileEnabled: true, tabletEnabled: true, consoleEnabled: false, vrEnabled: false } }), 'universe (write)');
   const yama = (maske, ek) => istek('PATCH', `/assets/v1/assets/${k.placeId}?updateMask=${maske}`, { form: () => { const f = new FormData(); f.set('request', JSON.stringify({ assetId: String(k.placeId), ...ek })); return f; } });
-  const ikon = k.varliklar['gorsel/ikon.png'], kapak = k.varliklar['gorsel/kapak.png'];
+  const ikon = k.varliklar['gorsel/ikon.png'];
   if (ikon && k.ikon !== ikon.id && (await istege('Oyun simgesi', () => yama('icon', { icon: `assets/${ikon.id}` }), 'asset (write)'))) k.ikon = ikon.id;
-  if (kapak && k.kapak !== kapak.id && (await istege('Kapak görseli', () => yama('previews', { previews: [{ asset: `assets/${kapak.id}`, altText: b.ad }] }), 'asset (write)'))) k.kapak = kapak.id;
+  const resim = Object.entries(b.gorseller).filter(([d]) => k.varliklar[d]).map(([d, altText]) => ({ asset: `assets/${k.varliklar[d].id}`, altText }));
+  const iz = resim.map((r) => r.asset).join(' ');
+  if (resim.length && k.kapak !== iz && (await istege('Kapak ve tanıtım görselleri', () => yama('previews', { previews: resim }), 'asset (write)'))) k.kapak = iz;
   kaydet();
 }
 

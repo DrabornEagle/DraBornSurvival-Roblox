@@ -10,12 +10,20 @@
     "🗺️ 12 bölge, 6 köy, kamplar, kuleler ve ejder mezarları",
     "👹 Dev canavarlar ve düşen aylarla büyük savaşlar",
     "🔨 Yüzlerce eşya, silah üretme ve güçlendirme",
-    "🏠 Blok blok ev kurma, tarla ve ocak",
+    "🏠 Blok blok ev kurma, ocak, sandık ve tezgâhlar",
     "🚂 Dünyayı dolaşan tren ve göğe kalkan roket",
     "🌪️ Hortum, fırtına, tipi ve başka afetler",
-    "📜 Köylülerden görevler, koleksiyonlar ve yarışlar",
-    "👥 Arkadaşlarınla birlikte, telefonda, tablette, bilgisayarda ve konsolda",
+    "📜 Köylülerden 53 görev, köy savunmaları ve yarışlar",
+    "👥 Arkadaşlarınla birlikte, telefonda, tablette ve bilgisayarda",
     "",
     "💾 İlerlemen kendiliğinden kaydedilir. 3 ayrı kayıt yuvası var."
-  ]
+  ],
+  "gorseller": {
+    "gorsel/kapak.jpg": "Beş kahraman, köyün üstüne inen dişli aya karşı duruyor",
+    "gorsel/tanitim_dev.jpg": "Kahramanlar Köz Ağzı arenasında dev Volkarth ile yüzleşiyor",
+    "gorsel/tanitim_koy.jpg": "Fısıltı Oyuğu, mantar evli mor köy",
+    "gorsel/tanitim_tren.jpg": "Ejder başlı tren çölün üstündeki köprüden geçiyor",
+    "gorsel/tanitim_buz.jpg": "Buz Tahtı arenasında Buzboynuz ile savaş",
+    "gorsel/tanitim_ev.jpg": "Ejder Ocağı köyünde kahramanlar ve hayvanlar"
+  }
 }

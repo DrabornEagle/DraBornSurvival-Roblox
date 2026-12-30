@@ -445,8 +445,8 @@ function H.soyle(t: string, renk: string?)
 	local f = y("Frame", { AutomaticSize = Enum.AutomaticSize.XY, Size = U2(0, 0, 0, 26), BackgroundColor3 = C.koyu, BackgroundTransparency = 0.3, LayoutOrder = soyN, Parent = soyF })
 	K.kose(f, 9)
 	K.ic(f, 13, 5)
-	local l = K.yaz({ AutomaticSize = Enum.AutomaticSize.XY, Size = U2(0, 0, 0, 16), Font = K.f.orta, TextSize = 14, TextColor3 = if renk then R(renk) else C.yazi, Text = t, TextWrapped = true, Parent = f })
-	y("UISizeConstraint", { MaxSize = V2(430, 60), Parent = l })
+	local uzun = (utf8.len(t) or #t) > 46 -- uzun yazı sabit ende satırlara bölünür, kısa yazı bölünmez
+	local l = K.yaz({ AutomaticSize = if uzun then Enum.AutomaticSize.Y else Enum.AutomaticSize.XY, Size = U2(0, if uzun then 360 else 0, 0, 16), Font = K.f.orta, TextSize = 14, TextColor3 = if renk then R(renk) else C.yazi, Text = t, TextWrapped = uzun, TextTruncate = Enum.TextTruncate.None, TextXAlignment = TA.Center, Parent = f })
 	local s = y("UIScale", { Scale = 0.7, Parent = f })
 	tw(s, 0.16, { Scale = 1 }, Enum.EasingStyle.Back)
 	local ch = {}
@@ -569,7 +569,7 @@ I.uzerine("aldi", function(k, n)
 			eski, ek = w, a
 		end
 	end
-	if say > (if I.dokunmatik() then 3 else 7) and eski then
+	if say > (if I.dokunmatik() then 2 else 7) and eski then
 		top[ek] = nil
 		eski.f:Destroy()
 	end
@@ -793,6 +793,12 @@ Run.RenderStepped:Connect(function(dt)
 		end
 		local ofs = kok.AbsolutePosition
 		x, yy = math.clamp(x, 70, b.X - 70), math.clamp(yy, 130, b.Y * 0.62)
+		if gorev.Visible then -- görev kutusunun üstüne binmesin
+			local alt = gorev.AbsolutePosition + gorev.AbsoluteSize
+			if x < alt.X + 46 and yy < alt.Y + 44 then
+				yy = alt.Y + 44
+			end
+		end
 		isF.Position = U2(0, (x - ofs.X) / ol, 0, (yy - ofs.Y) / ol)
 		isF.Visible = true
 		isE.BackgroundTransparency = if gor then 0.05 else 0.35

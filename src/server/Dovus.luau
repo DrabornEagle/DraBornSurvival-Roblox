@@ -119,7 +119,7 @@ function I.vur(oy: Oy, hedef: any, kilit: any, blok: any)
 		S.fxh(p, "anim", oy.p.UserId, "asa", oy.kombo)
 		local t = type(kilit) == "number" and S.canlilar[kilit]
 		S.mermi({
-			tip = "star", oy = oy, p = p + V(0, 2, 0) + bak * 2.4, v = yon * 105, r = 1.2, omur = 1.6, ev = if t and (t.p - p).Magnitude < 100 then kilit else nil, don = 5, renk = if e.tier >= 4 then "#ff9a4a" else "#8fb4ff",
+			tip = "star", oy = oy, p = p + V(0, 2, 0) + bak * 2.4, v = yon * 105, r = 1.2, omur = 1.6, ev = if t and (t.p - p).Magnitude < 100 then kilit else nil, don = 5, renk = if (e.tier or 0) >= 4 then "#ff9a4a" else "#8fb4ff",
 			vur = function(q, y)
 				S.canliVur(q, h, { oy = oy, crit = cr, kb = 2, p = y })
 			end,

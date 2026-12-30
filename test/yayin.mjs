@@ -62,7 +62,7 @@ await sina('varlıklar bir kez yüklenir, Varlik.json dolar', async () => {
 });
 await sina('yayın, ad, açıklama, simge ve kapak', async () => {
   let r = await cal(['yayinla', path.join(D, 'oyun.rbxl')]); assert.equal(r.kod, 0, r.o); assert.match(r.o, /sürüm 7/);
-  const v = oku('roblox.json'); assert.equal(durum.icon.icon, 'assets/' + v.varliklar['gorsel/ikon.png'].id); assert.equal(durum.previews.previews[0].asset, 'assets/' + v.varliklar['gorsel/kapak.png'].id);
+  const v = oku('roblox.json'); assert.equal(durum.icon.icon, 'assets/' + v.varliklar['gorsel/ikon.png'].id); assert.equal(durum.previews.previews[0].asset, 'assets/' + v.varliklar['gorsel/kapak.jpg'].id); assert.equal(durum.previews.previews.length, 6);
   assert.match(durum.displayName, /DraBornSurvival/); assert(durum.displayName.length <= 50 && durum.description.length <= 1000); assert.equal(durum.serverSize, 12); assert(!r.o.includes('⚠️'), r.o);
 });
 await sina('motor denemesi ve herkese açma', async () => {

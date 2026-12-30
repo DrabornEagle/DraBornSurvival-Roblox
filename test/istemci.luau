@@ -1,8 +1,10 @@
 -- Sunucu ve istemci aynı motorda: menüden oyuna girer, bütün panelleri açar, arayüzü JSON'a döker
--- lune run istemci <oyun.rbxl> <çıktı klasörü> [genişlik] [yükseklik] [dokunmatik|fare]
+-- lune run istemci <oyun.rbxl> <çıktı klasörü> [genişlik] [yükseklik] [dokunmatik|fare] [yedek|tam] [bölüm]
+-- bölüm: arayuz (varsayılan) · sinif:<ad> · dev:<ad> · dunya · afet
 local M = require("./motor")
 local fs = require("@lune/fs")
 local serde = require("@lune/serde")
+local process = require("@lune/process")
 local rbx = M.rbx
 local game, workspace = M.game, M.workspace
 local V = rbx.Vector3.new
@@ -81,12 +83,32 @@ end
 dugme("Yeni kahraman")
 M.ilerle(1)
 cek("sinif")
-dugme("Maceraya başla")
+local BOLUM = (M.args[7] or "arayuz"):split(":")
+if BOLUM[1] == "sinif" then
+	I.iste("basla", 1, BOLUM[2])
+else
+	dugme("Maceraya başla")
+end
 M.ilerle(6)
 assert(I.oyunda, "oyuna girilemedi")
 local oy = S.oyuncular[p]
 print("oyunda", oy.c.cls, oy.c.lv)
 cek("oyun_ilk")
+if BOLUM[1] ~= "arayuz" then
+	require("./savas")(M, { S = S, U = U, oy = oy, I = I, src = src, ist = ist, RSt = RSt, tur = BOLUM[1], ne = BOLUM[2] })
+	local n = 0
+	for k in M.hatalar do
+		n += 1
+	end
+	for _ in M.uyarilar do
+		n += 1
+	end
+	print(`BÖLÜM {M.args[7]}, HATA {n}`)
+	if n > 0 then
+		process.exit(1)
+	end
+	return
+end
 -- karakteri doldur
 oy.c.lv, oy.c.coin, oy.c.sp = 12, 4860, 5
 S.tazele = S.tazele or U.tazele
@@ -175,9 +197,7 @@ oy.tanri = true
 local Ist = RSt.Ag.Istek
 print("canlandırma: yaratık ve dev")
 for i = 1, 6 do
-	pcall(function()
-		M.gerek.sunucu(src.Yaratik).dogur(({ "zombie", "spider", "wolf", "archer", "slime", "bat" })[i], oy.hrp.Position + V(10 + i * 3, 0, 8))
-	end)
+	M.gerek.sunucu(src.Yaratik).dogur(({ "curuk", "agci", "kemikokcu", "fitil", "kandil", "buzagci" })[i], oy.hrp.Position + V(10 + i * 3, 0, 8), 4)
 end
 M.ilerle(3)
 cek("dovus")
@@ -210,4 +230,10 @@ local n = 0
 for k, v in M.hatalar do
 	n += 1
 end
+for _ in M.uyarilar do
+	n += 1
+end
 print(`EKRAN {say}, ARAYÜZ SORUNU {sorun}, HATA {n}`)
+if n + sorun > 0 then
+	process.exit(1)
+end

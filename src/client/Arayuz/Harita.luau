@@ -247,7 +247,7 @@ function M.panel(ic: Frame, b: Vector2)
 	for _, s in D.yerler do
 		local g = I.c.seen[s.key]
 		local cap = if s.tip == "koy" or s.tip == "arena" then 34 else 26
-		local d = y("TextButton", { Text = "", AutoButtonColor = false, AnchorPoint = V2(0.5, 0.5), Position = yer(s.x, s.z), Size = U2(0, 40, 0, 40), ZIndex = 4, Parent = ust })
+		local d = y("TextButton", { Text = "", AutoButtonColor = false, AnchorPoint = V2(0.5, 0.5), Position = yer(s.x, s.z), Size = U2(0, 40, 0, 40), ZIndex = if g then 5 else 4, Parent = ust })
 		local c = y("Frame", { AnchorPoint = V2(0.5, 0.5), Position = FS(0.5, 0.5), Size = U2(0, cap, 0, cap), BackgroundColor3 = if g then C.zemin else R("#4a4654"), BackgroundTransparency = 0.12, ZIndex = 4, Parent = d })
 		y("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = c })
 		K.cizgi(c, if g then (if s.tip == "arena" then C.kirmizi elseif s.tip == "koy" then C.altin else C.cizgi) else R("#8a8494"), 1.6, 0.1)
@@ -257,7 +257,7 @@ function M.panel(ic: Frame, b: Vector2)
 			K.yaz({ Size = FS(1, 1), Font = K.f.kalin, TextSize = 15, TextXAlignment = TA.Center, Text = "?", TextColor3 = C.soluk, ZIndex = 5, Parent = c })
 		end
 		if g and s.tip == "koy" then
-			local l = K.yaz({ AnchorPoint = V2(0.5, 0), Position = U2(0.5, 0, 1, -4), Size = U2(0, 120, 0, 14), Font = K.f.orta, TextSize = 12, TextXAlignment = TA.Center, Text = s.ad, ZIndex = 5, Parent = d })
+			local l = K.yaz({ AnchorPoint = V2(0.5, 0), Position = U2(0.5, 0, 1, -4), Size = U2(0, 120, 0, 14), Font = K.f.orta, TextSize = 12, TextXAlignment = TA.Center, Text = s.ad, ZIndex = 9, Parent = d })
 			K.golge(l, 1.4)
 		end
 		d.Activated:Connect(function()
@@ -265,7 +265,7 @@ function M.panel(ic: Frame, b: Vector2)
 			bilgi(s)
 		end)
 	end
-	local gn = K.yaz({ AnchorPoint = V2(0.5, 1), Size = U2(0, 30, 0, 34), Font = K.f.kalin, TextSize = 30, TextXAlignment = TA.Center, Text = "▼", TextColor3 = C.altin, Visible = false, ZIndex = 7, Parent = ust })
+	local gn = K.yaz({ AnchorPoint = V2(0.5, 1), Size = U2(0, 60, 0, 40), Font = K.f.kalin, TextSize = 30, TextXAlignment = TA.Center, Text = "▼", TextColor3 = C.altin, Visible = false, ZIndex = 7, Parent = ust })
 	K.golge(gn, 2)
 	local tr = K.yaz({ AnchorPoint = V2(0.5, 0.5), Size = U2(0, 26, 0, 26), TextSize = 19, TextXAlignment = TA.Center, Text = "🚂", ZIndex = 6, Parent = ust })
 	local ok = K.yaz({ AnchorPoint = V2(0.5, 0.5), Size = U2(0, 28, 0, 28), Font = K.f.kalin, TextSize = 24, TextXAlignment = TA.Center, Text = "▲", TextColor3 = Color3.new(1, 1, 1), ZIndex = 8, Parent = ust })

@@ -20,12 +20,30 @@ local is = {}
 for i = 3, #M.args do
 	local q = M.args[i]:split(":")
 	local x, z, r
-	if D.yer[q[2]] then
+	local ek = {}
+	if q[2] == "tren" then -- ad:tren:<durak>:<durağa uzaklık>:<r>: tren rayda
+		local X = M.gerek.istemci(ort.Modeller)
+		local s = D.hat.duraklar[tonumber(q[3])].s + tonumber(q[4])
+		local b = D.hat.yer(s)
+		x, z, r = b.X, b.Z, tonumber(q[5])
+		for i, u in { 0, -34, -62, -90 } do
+			local m = X.kur(X.vagon(i), 1, "Vagon")
+			local cik = X.durus(m, D.hat.arac(s, u, 9))
+			for n, w in m.parca do
+				table.insert(ek, D0.parca(w, cik[n]))
+			end
+		end
+	elseif D.yer[q[2]] then
 		x, z, r = D.yer[q[2]].x, D.yer[q[2]].z, tonumber(q[3])
 	else
 		x, z, r = tonumber(q[2]), tonumber(q[3]), tonumber(q[4])
 	end
-	table.insert(is, { ad = q[1], x = x, z = z, r = r, p = {}, b = {} })
+	if q[2] == "tren" then
+		local s0 = D.hat.duraklar[tonumber(q[3])].s + tonumber(q[4])
+		local a, b = D.hat.yer(s0), D.hat.yer(s0 + 10)
+		print(q[1], "ray yüksekliği", math.floor(a.Y - D.yukseklik(x, z)), "yön", math.floor(b.X - a.X), math.floor(b.Z - a.Z))
+	end
+	table.insert(is, { ad = q[1], x = x, z = z, r = r, p = ek, b = {} })
 end
 local n = 0
 for _, k in kok do

@@ -424,3 +424,6 @@ for k, v in M.uyarilar do
 	h += 1
 end
 print(`SONUÇ: {h} farklı sorun, {math.floor(M.gercek() - t0)} sn`)
+if h > 0 then
+	require("@lune/process").exit(1)
+end
