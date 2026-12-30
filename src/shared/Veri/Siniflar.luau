@@ -1,0 +1,150 @@
+--!nocheck
+-- Altı sınıf, 24 yetenek.
+local S = {}
+S.Liste = {
+	{
+		key = "sovalye",
+		name = "Kor Şövalyesi",
+		role = "Öncü · Savunma",
+		desc = "Ejder ateşiyle dövülmüş kalkanın ardında durur, yoldaşlarına siper olur.",
+		col = "#ff6a36",
+		weapon = "sword",
+		hp = 1.25,
+		mp = 0.9,
+		spd = 1,
+		atk = 1,
+		accent = 0,
+		kit = {
+			{"sword_stone", 1},
+			{"shield_wood", 1},
+		},
+		skills = {
+			{ key = "kor", name = "Kor Yarığı", icon = "flame", cd = 5, mp = 16, lv = 1, desc = "Önündeki yayı alevle biçer.", col = "#ff7a2f" },
+			{ key = "hucum", name = "Kalkan Hücumu", icon = "charge", cd = 9, mp = 20, lv = 3, desc = "İleri atılır, çarptığını sersemletir.", col = "#ffd166" },
+			{ key = "duvar", name = "Ejder Duvarı", icon = "wall", cd = 18, mp = 28, lv = 6, desc = "7 sn boyunca sen ve dostların %50 az hasar alır.", col = "#4db4ff" },
+			{ key = "meteor", name = "Kızıl Meteor", icon = "meteor", cd = 45, mp = 55, lv = 10, desc = "Göğe sıçrar, yıldız gibi çakılır.", col = "#ff3d3d" },
+		},
+	},
+	{
+		key = "golge",
+		name = "Gölge Pençe",
+		role = "Suikastçı · Hız",
+		desc = "Sisin içinden vurur; sırtı dönük düşman onun için çoktan ölüdür.",
+		col = "#a45cff",
+		weapon = "dagger",
+		hp = 0.9,
+		mp = 1,
+		spd = 1.12,
+		atk = 1.05,
+		accent = 5,
+		kit = {
+			{"dagger_stone", 1},
+			{"bomb", 3},
+		},
+		skills = {
+			{ key = "adim", name = "Gölge Adımı", icon = "blink", cd = 7, mp = 16, lv = 1, desc = "Hedefin arkasında belirir, kritik vurur.", col = "#a45cff" },
+			{ key = "yelpaze", name = "Hançer Yağmuru", icon = "fan", cd = 8, mp = 20, lv = 3, desc = "Yelpaze gibi 7 hançer savurur.", col = "#d9b8ff" },
+			{ key = "duman", name = "Duman Perdesi", icon = "smoke", cd = 18, mp = 24, lv = 6, desc = "5 sn görünmezlik; ilk darbe 3 kat.", col = "#8f86b8" },
+			{ key = "binpence", name = "Bin Pençe", icon = "claws", cd = 42, mp = 50, lv = 10, desc = "Çevredeki herkese 14 yıldırım darbe.", col = "#ff4f9a" },
+		},
+	},
+	{
+		key = "okcu",
+		name = "Fırtına Okçusu",
+		role = "Menzil · Kontrol",
+		desc = "Rüzgârı yayına gerer. Uçan devlerin çapalarını o düşürür.",
+		col = "#35c97a",
+		weapon = "bow",
+		hp = 0.95,
+		mp = 1,
+		spd = 1.06,
+		atk = 1.05,
+		accent = 2,
+		kit = {
+			{"bow_wood", 1},
+			{"arrow", 120},
+			{"dagger_wood", 1},
+		},
+		skills = {
+			{ key = "delici", name = "Delici Ok", icon = "pierce", cd = 6, mp = 16, lv = 1, desc = "Hepsini delip geçen rüzgâr oku.", col = "#7dffb0" },
+			{ key = "sicra", name = "Geri Sıçrayış", icon = "leap", cd = 8, mp = 16, lv = 3, desc = "Geriye sıçrar, yavaşlatan üç ok atar.", col = "#b8ffe0" },
+			{ key = "yagmur", name = "Fırtına Yağmuru", icon = "rain", cd = 16, mp = 30, lv = 6, desc = "Alana 4 sn ok yağdırır.", col = "#35c97a" },
+			{ key = "yildirim", name = "Yıldırım Oku", icon = "bolt", cd = 40, mp = 50, lv = 10, desc = "Zincirleme şimşek patlaması.", col = "#ffe14d" },
+		},
+	},
+	{
+		key = "bilge",
+		name = "Yıldız Bilgesi",
+		role = "Büyücü · Alan",
+		desc = "Takımyıldızların dilini bilir; ayaz da ateş de onun cümlesidir.",
+		col = "#4d7bff",
+		weapon = "staff",
+		hp = 0.85,
+		mp = 1.5,
+		spd = 1,
+		atk = 1.1,
+		accent = 4,
+		kit = {
+			{"staff_wood", 1},
+			{"p_heal", 2},
+		},
+		skills = {
+			{ key = "yildiz", name = "Yıldız Mızrağı", icon = "star", cd = 4, mp = 16, lv = 1, desc = "Hedefe kilitlenen üç yıldız.", col = "#8fb4ff" },
+			{ key = "ayaz", name = "Ayaz Halkası", icon = "frost", cd = 10, mp = 24, lv = 3, desc = "Çevreyi dondurur, yavaşlatır.", col = "#8fe9ff" },
+			{ key = "sifa", name = "Şifa Takımyıldızı", icon = "heal", cd = 18, mp = 34, lv = 6, desc = "Dostları iyileştiren ışık alanı.", col = "#ffe9a0" },
+			{ key = "cokus", name = "Gökyüzü Çöküşü", icon = "meteors", cd = 45, mp = 65, lv = 10, desc = "Alana 9 göktaşı indirir.", col = "#ff8a4a" },
+		},
+	},
+	{
+		key = "yaban",
+		name = "Yaban Ruhu",
+		role = "Destek · Şifa",
+		desc = "Ormanın nefesi onunla yürür; mızrağı da şifası da kadimdir.",
+		col = "#22c3a0",
+		weapon = "spear",
+		hp = 1.05,
+		mp = 1.25,
+		spd = 1.04,
+		atk = 0.95,
+		accent = 3,
+		kit = {
+			{"spear_wood", 1},
+			{"berries", 12},
+		},
+		skills = {
+			{ key = "ruhmizrak", name = "Ruh Mızrağı", icon = "spear", cd = 5, mp = 16, lv = 1, desc = "Uzağa saplanan ruh mızrağı.", col = "#5affc8" },
+			{ key = "kapan", name = "Sarmaşık Kapanı", icon = "vines", cd = 11, mp = 22, lv = 3, desc = "Alandaki düşmanları köklere bağlar.", col = "#7ed957" },
+			{ key = "nefes", name = "Orman Nefesi", icon = "heal", cd = 14, mp = 30, lv = 6, desc = "Çevredeki dostları %35 iyileştirir.", col = "#a8ffb0" },
+			{ key = "ata", name = "Ata Ejder", icon = "dragon", cd = 45, mp = 55, lv = 10, desc = "Ruh ejderi hattı yakıp geçer.", col = "#4dffe0" },
+		},
+	},
+	{
+		key = "demirci",
+		name = "Rün Demircisi",
+		role = "Ağır · Yapı",
+		desc = "Dağların çırağı. Çekici indiğinde yer cevap verir.",
+		col = "#ffb52e",
+		weapon = "hammer",
+		hp = 1.2,
+		mp = 0.95,
+		spd = 0.95,
+		atk = 1.05,
+		accent = 1,
+		kit = {
+			{"hammer_wood", 1},
+			{"pickaxe_stone", 1},
+		},
+		skills = {
+			{ key = "sarsinti", name = "Sarsıntı", icon = "quake", cd = 6, mp = 18, lv = 1, desc = "Çevreyi havaya savurur.", col = "#ffb52e" },
+			{ key = "taret", name = "Rün Tareti", icon = "turret", cd = 16, mp = 28, lv = 3, desc = "14 sn ateş eden taret kurar.", col = "#5fe0ff" },
+			{ key = "zirh", name = "Kızgın Zırh", icon = "armor", cd = 18, mp = 24, lv = 6, desc = "8 sn zırh +%80, vuranı yakar.", col = "#ff6a36" },
+			{ key = "dagkiran", name = "Dağ Kıran", icon = "fissure", cd = 42, mp = 55, lv = 10, desc = "Yarık açan dev şok dalgası.", col = "#ff9a3d" },
+		},
+	},
+} :: { any }
+S.Ozellik = {{"guc", "Güç", "+%2,5 silah hasarı"}, {"can", "Dayanıklılık", "+10 can, +1 zırh"}, {"cev", "Çeviklik", "+%1 kritik, +%1 hız"}, {"bil", "Bilgelik", "+%3 yetenek gücü, +6 öz"}} :: { { string } }
+S.Harita = {} :: { [string]: any }
+for _, s in S.Liste do
+	S.Harita[s.key] = s
+end
+return S
