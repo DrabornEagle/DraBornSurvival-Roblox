@@ -1,6 +1,87 @@
 {
   "universeId": 10797652766,
   "placeId": 120935110323222,
-  "varliklar": {},
+  "varliklar": {
+    "gorsel/ikon.png": {
+      "id": "82998463362277",
+      "ozet": "4c65cb153e50ba9e"
+    },
+    "gorsel/kapak.jpg": {
+      "id": "95402524914920",
+      "ozet": "bcd6e3a642a0b39c"
+    },
+    "gorsel/logo.png": {
+      "id": "107265404122400",
+      "ozet": "4197f05df3dfe0ae"
+    },
+    "gorsel/dugme.png": {
+      "id": "71775344743311",
+      "ozet": "7dce91a7a263fba7"
+    },
+    "gorsel/yetenek.png": {
+      "id": "110344684471805",
+      "ozet": "c624d830b33bcadf"
+    },
+    "gorsel/harita.png": {
+      "id": "117703011046880",
+      "ozet": "346f3758f64ad7ce"
+    },
+    "gorsel/esya1.png": {
+      "id": "108478401854426",
+      "ozet": "cb1c86ca4ac872f2"
+    },
+    "gorsel/esya2.png": {
+      "id": "73833718309328",
+      "ozet": "ed86113da658117b"
+    },
+    "gorsel/esya3.png": {
+      "id": "81373237222375",
+      "ozet": "443d55a0dda78e1c"
+    },
+    "gorsel/esya4.png": {
+      "id": "82442527070069",
+      "ozet": "de5e9d051015f3d0"
+    },
+    "gorsel/tanitim_dev.jpg": {
+      "id": "113377908735350",
+      "ozet": "8a0dc8b8c0eb4b97"
+    },
+    "gorsel/tanitim_koy.jpg": {
+      "id": "81044721111517",
+      "ozet": "906d59af5784fc63"
+    },
+    "gorsel/tanitim_tren.jpg": {
+      "id": "83055242891447",
+      "ozet": "a8d121a3f82f82f2"
+    },
+    "gorsel/tanitim_buz.jpg": {
+      "id": "126411867617386",
+      "ozet": "815b3830f8741471"
+    },
+    "gorsel/tanitim_ev.jpg": {
+      "id": "76326831189924",
+      "ozet": "9fc7fda298d5beb8"
+    },
+    "ses/efekt.ogg": {
+      "id": "122947767686269",
+      "ozet": "0dc2fb6ce247d20d"
+    },
+    "ses/muzik1.ogg": {
+      "id": "87533914449521",
+      "ozet": "6e330e8a04fb37bb"
+    },
+    "ses/muzik2.ogg": {
+      "id": "110732821015375",
+      "ozet": "85d3906428c10d26"
+    },
+    "ses/muzik3.ogg": {
+      "id": "91321314655406",
+      "ozet": "6c7fd8aba5c36013"
+    },
+    "ses/muzik4.ogg": {
+      "id": "80814372627945",
+      "ozet": "95e016ad87b673ed"
+    }
+  },
   "sahip": "10893799863"
 }

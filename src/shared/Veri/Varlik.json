@@ -1,8 +1,19 @@
 {
-  "esya": [],
-  "yetenek": "",
-  "dugme": "",
-  "harita": "",
-  "logo": "",
-  "ses": {}
+  "esya": [
+    "rbxassetid://108478401854426",
+    "rbxassetid://73833718309328",
+    "rbxassetid://81373237222375",
+    "rbxassetid://82442527070069"
+  ],
+  "yetenek": "rbxassetid://110344684471805",
+  "dugme": "rbxassetid://71775344743311",
+  "harita": "rbxassetid://117703011046880",
+  "logo": "rbxassetid://107265404122400",
+  "ses": {
+    "efekt": "rbxassetid://122947767686269",
+    "muzik1": "rbxassetid://87533914449521",
+    "muzik2": "rbxassetid://110732821015375",
+    "muzik3": "rbxassetid://91321314655406",
+    "muzik4": "rbxassetid://80814372627945"
+  }
 }
