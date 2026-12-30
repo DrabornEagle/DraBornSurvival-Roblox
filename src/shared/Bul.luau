@@ -11,6 +11,21 @@ for _, k in Koyluler do
 end
 B.koy = koy
 
+local npcler: { [string]: Vector3 } = {}
+do
+	local say: { [string]: number } = {}
+	for _, n in Koyluler do
+		local k = koy[n.key]
+		local s = D.yer[k]
+		say[k] = (say[k] or 0) + 1
+		local a = math.atan2(n.z, n.x)
+		local r = if k == "home" then 24 + (say[k] % 2) * 6 else 19
+		npcler[n.key] = Vector3.new(s.x + math.cos(a) * r, s.y, s.z + math.sin(a) * r)
+	end
+end
+--- köylünün durduğu yer (uzaktayken modeli yüklü olmasa da bilinir)
+B.npc = npcler
+
 local onb: { [string]: { Vector3 } } = {}
 local function yer(cx: number, cz: number, a: number, r: number): Vector3
 	for _ = 1, 24 do

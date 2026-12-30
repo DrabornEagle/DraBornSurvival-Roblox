@@ -79,7 +79,7 @@ end
 function X.seviye(oy, v)
 	if type(v) == "number" and v % 1 == 0 and v >= 1 and v <= K.MAXSV then
 		oy.c.lv, oy.c.xp = v, 0
-		oy.c.points = v * 2
+		oy.c.sp = v * 2
 		oy.d = K.turet(oy.c)
 		oy.hum.MaxHealth, oy.hum.Health = oy.d.hp, oy.d.hp
 		oy.kirli = true

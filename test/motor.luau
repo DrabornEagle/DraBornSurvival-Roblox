@@ -1,7 +1,39 @@
 -- Roblox motorunun küçük bir taklidi: oyunun betiklerini Studio olmadan çalıştırıp hataları yakalar (Lune)
 local fs = require("@lune/fs")
 local luau = require("@lune/luau")
-local rbx = require("@lune/roblox")
+local rbxHam = require("@lune/roblox")
+-- Lune'un CFrame.lookAt hesabı Roblox'unkinden farklı (yanlış eksen); Roblox tanımıyla değiştir
+local rbx: any = setmetatable({}, { __index = rbxHam, __iter = function()
+	return next, rbxHam
+end })
+do
+	local CF, V = rbxHam.CFrame, rbxHam.Vector3
+	local function yone(p, yon, ust)
+		local ar = -yon.Unit
+		local sag = (ust or V.new(0, 1, 0)):Cross(ar)
+		if sag.Magnitude < 1e-5 then
+			sag = V.new(0, 0, 1):Cross(ar)
+			if sag.Magnitude < 1e-5 then
+				sag = V.new(1, 0, 0)
+			end
+		end
+		sag = sag.Unit
+		return CF.fromMatrix(p, sag, ar:Cross(sag), ar)
+	end
+	rbx.CFrame = setmetatable({
+		lookAt = function(a, b, u)
+			return yone(a, b - a, u)
+		end,
+		lookAlong = yone,
+		new = function(...)
+			if select("#", ...) == 2 then
+				local a, b = ...
+				return yone(a, b - a)
+			end
+			return CF.new(...)
+		end,
+	}, { __index = CF })
+end
 local process = require("@lune/process")
 local M = {}
 local gercek = os.clock
@@ -1187,9 +1219,10 @@ if not mat.noise then
 	end
 end
 local ortakEnv = {}
-for k, v in rbx do
+for k, v in rbxHam do
 	ortakEnv[k] = v
 end
+ortakEnv.CFrame = rbx.CFrame
 local RP = {}
 function RP.new()
 	return { FilterDescendantsInstances = {}, AddToFilter = function(s, l) end }

@@ -187,6 +187,7 @@ function U.dogur(oy: Oy, yer: Vector3?)
 		can:Destroy()
 	end
 	oy.kar, oy.hum, oy.hrp = kar, hum, hrp
+	oy.p.ReplicationFocus = nil -- artık karakteri izlesin
 	oy.d = K.turet(oy.c)
 	hum.MaxHealth = oy.d.hp
 	hum.Health = if oy.c.hp > 5 and not oy.oldu then math.min(oy.c.hp, oy.d.hp) else oy.d.hp
@@ -240,6 +241,18 @@ S.oyOldu = function(oy: Oy, _: any)
 end
 
 -- ── giriş ──
+local odakP: Part? = nil
+local function odak(v: Vector3): Part
+	if not odakP then
+		local q = Instance.new("Part")
+		q.Name = "Odak"
+		q.Anchored, q.CanCollide, q.CanQuery, q.CanTouch, q.Transparency = true, false, false, false, 1
+		q.Size, q.Position = V(1, 1, 1), v
+		q.Parent = workspace
+		odakP = q
+	end
+	return odakP :: Part
+end
 local function yeniOy(p: Player): Oy
 	return { p = p, hesap = nil, c = nil, d = nil, bf = {}, iT = 0, guvenliT = 0, st = 100, blok = false, blokT = 0, cd = {}, vurT = 0, hasarT = 0, kos = false, kova = 40, kovaT = os.clock(), kombo = 0, komboT = 0 }
 end
@@ -263,6 +276,9 @@ function U.geldi(p: Player)
 	oy.hesap, oy.kayitVar = { yuva = { false, false, false }, ayar = {} }, false
 	oy.yukleniyor = true
 	U.bekleyen[p] = oy
+	-- menüde karakter yok: dünya ana köyün çevresinden yüklensin
+	local h0 = D.yer.home
+	p.ReplicationFocus = odak(V(h0.x, h0.y + 6, h0.z))
 	local h, var = Kayit.yukle(p.UserId)
 	oy.hesap, oy.kayitVar = h, var
 	oy.yukleniyor = false
