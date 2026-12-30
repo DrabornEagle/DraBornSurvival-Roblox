@@ -197,10 +197,17 @@ async function yayinla(dosya) {
   say(`🚀 Oyun yayınlandı, sürüm ${surum} (${(ham.length / 1048576).toFixed(1)} MB).`);
 
   const b = oku(path.join(KOK, 'araclar/tanitim.json'), {});
-  await istege('Ad ve açıklama', () => istek('PATCH', `/cloud/v2/universes/${k.universeId}/places/${k.placeId}?updateMask=displayName,description`, { json: { displayName: b.ad, description: b.aciklama.join('\n') } }), 'universe.place (write)');
+  const yama = (maske, ek) => istek('PATCH', `/assets/v1/assets/${k.placeId}?updateMask=${maske}`, { form: () => { const f = new FormData(); f.set('request', JSON.stringify({ assetId: String(k.placeId), ...ek })); return f; } });
+  const yazi = { displayName: b.ad, description: b.aciklama.join('\n') };
+  await istege('Ad ve açıklama', async () => {
+    try { await istek('PATCH', `/cloud/v2/universes/${k.universeId}/places/${k.placeId}?updateMask=displayName,description`, { json: yazi }); } catch (e) {
+      if (e.durum !== 401 && e.durum !== 403) throw e;
+      await yama('displayName,description', yazi); // universe.place izni yoksa asset izniyle
+    }
+    say('📝 Ad ve açıklama yazıldı.');
+  }, 'universe.place (write)');
   await istege('Sunucu kişi sayısı', () => istek('PATCH', `/cloud/v2/universes/${k.universeId}/places/${k.placeId}?updateMask=serverSize`, { json: { serverSize: b.kisi } }), 'universe.place (write)');
   await istege('Cihaz ayarları', () => istek('PATCH', `/cloud/v2/universes/${k.universeId}?updateMask=desktopEnabled,mobileEnabled,tabletEnabled,consoleEnabled,vrEnabled`, { json: { desktopEnabled: true, mobileEnabled: true, tabletEnabled: true, consoleEnabled: false, vrEnabled: false } }), 'universe (write)');
-  const yama = (maske, ek) => istek('PATCH', `/assets/v1/assets/${k.placeId}?updateMask=${maske}`, { form: () => { const f = new FormData(); f.set('request', JSON.stringify({ assetId: String(k.placeId), ...ek })); return f; } });
   const ikon = k.varliklar['gorsel/ikon.png'];
   if (ikon && k.ikon !== ikon.id && (await istege('Oyun simgesi', () => yama('icon', { icon: `assets/${ikon.id}` }), 'asset (write)'))) k.ikon = ikon.id;
   const resim = Object.entries(b.gorseller).filter(([d]) => k.varliklar[d]).map(([d, altText]) => ({ asset: `assets/${k.varliklar[d].id}`, altText }));
@@ -232,6 +239,7 @@ async function ac() {
   const o = await istege('Herkese açma', () => istek('POST', `/legacy-develop/v1/universes/${k.universeId}/activate`), 'legacy-universe (manage)');
   await istege('Eski sunucuların yenilenmesi', () => istek('POST', `/cloud/v2/universes/${k.universeId}:restartServers`, { json: {} }), 'universe (write)');
   const u = await istege('Durum sorgusu', () => istek('GET', `/cloud/v2/universes/${k.universeId}`), 'universe (read)');
+  if (u) say(`📄 Roblox'taki ad: ${u.displayName} · görünürlük: ${u.visibility}`);
   if (u?.visibility === 'PUBLIC') say(`🌍 Oyun herkese açık: https://www.roblox.com/games/${k.placeId}`);
   else uyar(`Oyun yayında ama şimdilik yalnız sen oynayabilirsin${o ? '' : ' (Roblox açma isteğini kabul etmedi)'}. Herkese açmak için REHBER.md 4. adımdaki yaş denetimi ve içerik sorusunu tamamla: https://create.roblox.com/dashboard/creations/experiences/${k.universeId}/overview`);
 }

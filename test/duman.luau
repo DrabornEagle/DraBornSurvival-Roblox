@@ -94,5 +94,5 @@ dene("yaratık", function()
 end)
 task.wait(6)
 bag:Disconnect()
-print(`[duman] kuruluş {math.floor(kurulus * 10) / 10} sn, parça {n}, zemin {zemin}/{#D.yerler}, canlı {canli}, sorun {#sorun}`)
+print(`[duman] oyun {RS:GetAttribute("Surum")}, yer sürümü {game.PlaceVersion}, kuruluş {math.floor(kurulus * 10) / 10} sn, parça {n}, zemin {zemin}/{#D.yerler}, canlı {canli}, sorun {#sorun}`)
 return { kurulus = kurulus, parca = n, zemin = zemin, yer = #D.yerler, canli = canli, sorun = sorun, bellek = game:GetService("Stats"):GetTotalMemoryUsageMb() }

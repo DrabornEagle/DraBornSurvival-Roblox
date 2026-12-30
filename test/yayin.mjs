@@ -27,7 +27,7 @@ const srv = http.createServer(async (q, s) => {
     return j(200, { path: 'operations/yayin' });
   }
   if (u === '/universes/v1/5551/places/8881/versions') return j(200, { versionNumber: 9 });
-  if (u === '/cloud/v2/universes/5551/places/8881' && q.method === 'PATCH') { Object.assign(durum, JSON.parse(metin)); return j(200, {}); }
+  if (u === '/cloud/v2/universes/5551/places/8881' && q.method === 'PATCH') { if (durum.yerYok) return j(403, { message: 'Scope not authorized.' }); Object.assign(durum, JSON.parse(metin)); return j(200, {}); }
   if (u === '/cloud/v2/universes/5551') return j(200, { visibility: durum.acik ? 'PUBLIC' : 'PRIVATE' });
   if (u.endsWith('/luau-execution-session-tasks')) { assert.match(u, /versions\/\d+\//); return j(200, { path: 'universes/5551/places/8881/versions/7/luau-execution-sessions/a/tasks/b', state: 'QUEUED' }); }
   if (u.endsWith('/tasks/b')) return j(200, { path: 'x', state: 'COMPLETE', output: { results: [{ kurulus: 21.4, parca: 75000, zemin: 31, yer: 31, canli: 12, bellek: 900, sorun: durum.sorun }] } });
@@ -77,5 +77,9 @@ await sina('ses sınırı dolunca oyun yine yayınlanır, eksikler sonra tamamla
 });
 await sina('ilk yayın yolu kapalıysa ikinci yol', async () => {
   durum.ilkYayin = false; const r = await cal(['yayinla', path.join(D, 'oyun.rbxl')]); assert.equal(r.kod, 0, r.o); assert.match(r.o, /sürüm 9/);
+});
+await sina('universe.place izni yoksa ad ve açıklama asset izniyle yazılır', async () => {
+  durum.yerYok = true; const r = await cal(['yayinla', path.join(D, 'oyun.rbxl')]); assert.equal(r.kod, 0, r.o); assert.match(r.o, /Ad ve açıklama yazıldı/);
+  const y = durum['displayName,description']; assert.match(y.displayName, /DraBornSurvival/); assert.ok(y.description.length > 300 && y.description.length <= 1000);
 });
 fs.rmSync(D, { recursive: true, force: true }); srv.close(); console.log(`SONUÇ: ${n} deneme geçti`);

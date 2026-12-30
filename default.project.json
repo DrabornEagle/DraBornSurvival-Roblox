@@ -3,6 +3,7 @@
   "tree": {
     "$className": "DataModel",
     "ReplicatedStorage": {
+      "$attributes": { "Surum": "1.0.1" },
       "Ortak": { "$path": "src/shared" },
       "Ag": {
         "$className": "Folder",
