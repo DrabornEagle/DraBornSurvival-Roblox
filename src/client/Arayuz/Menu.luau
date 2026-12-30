@@ -28,7 +28,7 @@ local kara = y("Frame", { Size = FS(1, 1), BackgroundColor3 = Color3.new(0, 0, 0
 
 -- ── sahne: köy meydanında oyuncunun kendi karakteri ──
 local h0 = D.yer.home
-local ACI = 0.549
+local ACI = 3.342 -- arkada ejder heykeli, önü açık
 local yon = V(math.cos(ACI), 0, math.sin(ACI))
 local orta = V(h0.x, h0.y, h0.z)
 local durus = orta + yon * 43
@@ -72,6 +72,14 @@ local function avatarKur()
 		mm.Parent = workspace
 		mm:PivotTo(CFrame.lookAt(yer, yer + yon + V(-yon.Z, 0, yon.X) * 0.25))
 		avatar = mm
+		local isikP = Instance.new("Part")
+		isikP.Anchored, isikP.CanCollide, isikP.CanQuery, isikP.CanTouch, isikP.Transparency = true, false, false, false, 1
+		isikP.Size = V(0.2, 0.2, 0.2)
+		isikP.Position = yer + yon * 6 + V(0, 3, 0)
+		local pl = Instance.new("PointLight")
+		pl.Color, pl.Range, pl.Brightness = Color3.fromRGB(255, 222, 184), 16, 1.6
+		pl.Parent = isikP
+		isikP.Parent = mm
 		if hum.RigType == Enum.HumanoidRigType.R15 then -- Roblox'un kendi bekleme hareketi
 			pcall(function()
 				local an = Instance.new("Animation")
@@ -216,6 +224,8 @@ end
 for i, s in I.Siniflar.Liste do
 	local b = y("TextButton", { Text = "", AutoButtonColor = false, BackgroundColor3 = C.zemin3, BackgroundTransparency = 0.2, LayoutOrder = i, Parent = sinL })
 	K.kose(b, 10)
+	K.gecis(b, R(s.col):Lerp(Color3.new(1, 1, 1), 0.25), R(s.col):Lerp(Color3.new(0, 0, 0), 0.6))
+	b.BackgroundColor3 = Color3.new(1, 1, 1)
 	kart[s.key] = K.cizgi(b, C.cizgi, 1.4, 0.5)
 	K.esya(s.kit[1][1], { AnchorPoint = V2(0.5, 0.5), Position = FS(0.5, 0.5), Size = U2(0, 46, 0, 46), Parent = b })
 	K.basili(b, function()

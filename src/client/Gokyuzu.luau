@@ -143,6 +143,12 @@ end
 local el = Instance.new("PointLight")
 el.Name = "Goz"
 el.Color, el.Range, el.Brightness, el.Shadows = rgb(255, 226, 184), 26, 0, false
+-- ışık kendi parçasında durur: karakter yok olunca onunla gitmesin
+local elP = Instance.new("Part")
+elP.Name = "GozIsigi"
+elP.Anchored, elP.CanCollide, elP.CanQuery, elP.CanTouch, elP.Transparency, elP.Size = true, false, false, false, 1, Vector3.new(0.2, 0.2, 0.2)
+el.Parent = elP
+elP.Parent = KOK
 
 local yagS, sis, sisR, ort, kis = 0, 0.26, rgb(200, 215, 235), 0.45, 0
 local kapT, kap = 0, false
@@ -297,9 +303,7 @@ Run.PreRender:Connect(function(dt)
 	-- el ışığı
 	local hrp = I.hrp()
 	if hrp then
-		if el.Parent ~= hrp then
-			el.Parent = hrp
-		end
+		elP.CFrame = hrp.CFrame
 		el.Brightness = math.max(gece * 0.7, der * 1.1)
 	end
 	-- ay

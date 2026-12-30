@@ -371,7 +371,8 @@ local function yerles()
 	local x0 = math.max(8, tb.Min.X / s + 6)
 	sol.Position = U2(0, x0, 0, 6)
 	local genis = b.X > x0 + 240 + 210 + 380
-	hap.Position = if genis then U2(0, (x0 + 244 + b.X - 370) / 2, 0, 8) else U2(0.5, 0, 0, 56)
+	hap.AnchorPoint = V2(if genis then 0.5 else 1, 0)
+	hap.Position = if genis then U2(0, (x0 + 244 + b.X - 370) // 2, 0, 8) else U2(1, -116, 0, 56)
 	hap.Visible = true
 	dev.Position = U2(0.5, 0, 0, if genis then 56 else 98)
 	etkiler.Position = U2(0, x0, 0, 72)
@@ -515,7 +516,7 @@ end
 I.uzerine("bayrak", H.bayrak)
 
 -- ipucu (dev saldırısı uyarısı)
-local ipu = K.yaz({ Name = "Ipucu", AnchorPoint = V2(0.5, 0), Position = U2(0.5, 0, 0, 150), Size = U2(0.8, 0, 0, 24), Font = K.f.kalin, TextSize = 18, TextXAlignment = TA.Center, TextTransparency = 1, TextWrapped = true, Parent = kok })
+local ipu = K.yaz({ Name = "Ipucu", AnchorPoint = V2(0.5, 0), Position = U2(0.5, 0, 0, 150), Size = U2(0.62, 0, 0, 24), AutomaticSize = Enum.AutomaticSize.Y, Font = K.f.kalin, TextSize = 17, TextXAlignment = TA.Center, TextYAlignment = TV.Top, TextTransparency = 1, TextWrapped = true, Parent = kok })
 local ipuC = y("UIStroke", { Thickness = 2, Transparency = 1, Parent = ipu })
 local ipuN = 0
 I.uzerine("ipucu", function(t, renk)
@@ -525,7 +526,7 @@ I.uzerine("ipucu", function(t, renk)
 	ipu.TextTransparency, ipuC.Transparency = 0, 0.1
 	ipu.Position = U2(0.5, 0, 0, 138)
 	tw(ipu, 0.2, { Position = U2(0.5, 0, 0, 150) }, Enum.EasingStyle.Back)
-	task.delay(2.4, function()
+	task.delay(2.4 + math.max(0, #t - 40) * 0.05, function()
 		if n == ipuN then
 			tw(ipu, 0.4, { TextTransparency = 1 })
 			tw(ipuC, 0.4, { Transparency = 1 })
@@ -534,8 +535,8 @@ I.uzerine("ipucu", function(t, renk)
 end)
 
 -- toplananlar
-local topF = y("Frame", { Name = "Alinan", AnchorPoint = V2(1, 0.5), Position = U2(1, -10, 0.42, 0), Size = U2(0, 190, 0, 150), Parent = kok })
-y("UIListLayout", { VerticalAlignment = Enum.VerticalAlignment.Center, HorizontalAlignment = Enum.HorizontalAlignment.Right, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder, Parent = topF })
+local topF = y("Frame", { Name = "Alinan", AnchorPoint = V2(1, 0), Position = U2(1, -8, 0, 112), Size = U2(0, 190, 0, 150), Parent = kok })
+y("UIListLayout", { VerticalAlignment = Enum.VerticalAlignment.Top, HorizontalAlignment = Enum.HorizontalAlignment.Right, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder, Parent = topF })
 local top: { [string]: any } = {}
 local topN = 0
 I.uzerine("aldi", function(k, n)
@@ -548,7 +549,7 @@ I.uzerine("aldi", function(k, n)
 	end
 	topN += 1
 	local ad = if k == "coin" then "Altın" else (I.Esyalar[k] and I.Esyalar[k].name or k)
-	local f = y("Frame", { Size = U2(0, 0, 0, 30), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = C.koyu, BackgroundTransparency = 0.35, LayoutOrder = topN, Parent = topF })
+	local f = y("Frame", { Size = U2(0, 0, 0, 27), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = C.koyu, BackgroundTransparency = 0.35, LayoutOrder = topN, Parent = topF })
 	K.kose(f, 8)
 	y("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 5), VerticalAlignment = Enum.VerticalAlignment.Center, Parent = f })
 	K.ic(f, 6, 0, 9)
@@ -558,8 +559,20 @@ I.uzerine("aldi", function(k, n)
 		K.esya(k, { Size = U2(0, 26, 0, 26), Parent = f })
 	end
 	local l = K.yaz({ AutomaticSize = Enum.AutomaticSize.X, Size = U2(0, 0, 1, 0), Font = K.f.orta, TextSize = 13, Text = `+{n} {ad}`, TextColor3 = if k == "coin" then C.altin else K.nadir(k), Parent = f })
-	q = { f = f, l = l, n = n, t = os.clock(), ad = ad }
+	q = { f = f, l = l, n = n, t = os.clock(), ad = ad, no = topN }
 	top[k] = q
+	-- telefonda düğmelerin üstüne taşmasın: en eskisi gider
+	local say, eski, ek = 0, nil :: any, ""
+	for a, w in top do
+		say += 1
+		if not eski or w.no < eski.no then
+			eski, ek = w, a
+		end
+	end
+	if say > (if I.dokunmatik() then 3 else 7) and eski then
+		top[ek] = nil
+		eski.f:Destroy()
+	end
 	task.spawn(function()
 		while os.clock() - q.t < 2.8 do
 			task.wait(0.3)
@@ -599,6 +612,7 @@ local olA = K.yaz({ AnchorPoint = V2(0.5, 0.5), Position = FS(0.5, 0.57), Size =
 I.uzerine("oldun", function(kayip)
 	olum.Visible = true
 	olum.BackgroundTransparency = 1
+	dok.Visible, yetF.Visible, alt.Visible = false, false, false
 	tw(olum, 0.8, { BackgroundTransparency = 0.35 })
 	Ses.cal("die", 1)
 	for i = 5, 1, -1 do
@@ -610,6 +624,7 @@ I.uzerine("oldun", function(kayip)
 	end
 end)
 I.uzerine("dogdu", function()
+	dok.Visible, yetF.Visible, alt.Visible = I.dokunmatik(), true, true
 	if olum.Visible then
 		tw(olum, 0.5, { BackgroundTransparency = 1 }).Completed:Once(function()
 			olum.Visible = false

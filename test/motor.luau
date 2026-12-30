@@ -1134,6 +1134,16 @@ yontem("TeleportService", "TeleportAsync", function()
 	M.isinlandi = true
 end)
 -- istemci hizmetleri
+local TWI = { new = function(s, st, y, n, g, d)
+	assert(s == nil or type(s) == "number", "TweenInfo süresi sayı olmalı")
+	return { Time = s or 1 }
+end }
+yontem("Players", "GetPlayerByUserId", function(_, id)
+	return if M.oyuncu and M.oyuncu.UserId == id then M.oyuncu else nil
+end)
+yontem("Players", "CreateHumanoidModelFromUserIdAsync", function()
+	return M.kukla("Menu")
+end)
 yontem("TweenService", "Create", function(_, o, bilgi, hedef)
 	local t = { Completed = Olay(), PlaybackState = nil }
 	function t:Play()
@@ -1223,6 +1233,7 @@ for k, v in rbxHam do
 	ortakEnv[k] = v
 end
 ortakEnv.CFrame = rbx.CFrame
+ortakEnv.TweenInfo = TWI
 local RP = {}
 function RP.new()
 	return { FilterDescendantsInstances = {}, AddToFilter = function(s, l) end }

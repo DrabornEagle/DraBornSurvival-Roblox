@@ -274,7 +274,7 @@ local function cantaKur(sandikli: boolean)
 	local w = cer.Size.X.Offset - 24
 	local h = cer.Size.Y.Offset - 60
 	local solG = if sandikli then 5 * 44 + 4 else 132
-	local boy = math.clamp(math.floor(math.min((w - solG - 200) / 8, (h - 30) / 5)) - 4, 34, 52)
+	local boy = math.clamp(math.floor(math.min((w - solG - 200) / 8, (h - 46) / 5)) - 4, 34, 52)
 	-- sol: giyim ya da sandık
 	local sol = y("Frame", { Size = U2(0, solG, 1, 0), Parent = ic })
 	if sandikli then
@@ -313,7 +313,7 @@ local function cantaKur(sandikli: boolean)
 		local r = (i - 1) // 8
 		yuvaKur(orta, i, boy, { Position = U2(0, ((i - 1) % 8) * (boy + 4), 0, r * (boy + 4) + (if r > 0 then 8 else 0)), BackgroundTransparency = if r == 0 then 0.1 else 0.4 })
 	end
-	local dz = K.dugme("Sırala", { Position = U2(0, 0, 0, 5 * (boy + 4) + 12), Size = U2(0, 96, 0, math.clamp(h - 5 * (boy + 4) - 12, 26, 40)), Parent = orta }, function()
+	local dz = K.dugme("Sırala", { Position = U2(0, 0, 0, 5 * (boy + 4) + 12), Size = U2(0, 96, 0, math.clamp(h - 5 * (boy + 4) - 12, 34, 40)), Parent = orta }, function()
 		I.iste("diz")
 	end, "yan")
 	dz.Visible = h - 5 * (boy + 4) - 12 > 24
@@ -787,14 +787,14 @@ PAN.karakter = function()
 		local c, d = I.c, I.d
 		local sn = I.Siniflar.Harita[c.cls]
 		if kSek == "ozellik" then
-			local b = K.kutu({ Size = U2(1, 0, 0, 58), LayoutOrder = 1, Parent = lis })
-			K.yaz({ Position = U2(0, 12, 0, 6), Size = U2(0.6, 0, 0, 24), Font = K.f.kalin, TextSize = 18, TextColor3 = R(sn.col), Text = `{sn.name}  Sv {c.lv}`, Parent = b })
-			K.yaz({ Position = U2(0, 12, 0, 31), Size = U2(0.6, 0, 0, 18), TextSize = 13, TextColor3 = C.soluk, Text = `{c.xp} / {I.K.xpGerek(c.lv)} tecrübe`, Parent = b })
+			local b = K.kutu({ Size = U2(1, 0, 0, 52), LayoutOrder = 1, Parent = lis })
+			K.yaz({ Position = U2(0, 12, 0, 3), Size = U2(0.6, 0, 0, 24), Font = K.f.kalin, TextSize = 18, TextColor3 = R(sn.col), Text = `{sn.name}  Sv {c.lv}`, Parent = b })
+			K.yaz({ Position = U2(0, 12, 0, 28), Size = U2(0.6, 0, 0, 18), TextSize = 13, TextColor3 = C.soluk, Text = `{c.xp} / {I.K.xpGerek(c.lv)} tecrübe`, Parent = b })
 			K.yaz({ AnchorPoint = V2(1, 0), Position = U2(1, -12, 0, 0), Size = U2(0.4, 0, 1, 0), Font = K.f.kalin, TextSize = 17, TextXAlignment = TA.Right, TextColor3 = if c.sp > 0 then C.altin else C.soluk, Text = `{c.sp} puan`, Parent = b })
 			for i, q in I.Siniflar.Ozellik do
-				local f = K.kutu({ Size = U2(1, 0, 0, 50), LayoutOrder = 1 + i, Parent = lis })
-				K.yaz({ Position = U2(0, 12, 0, 6), Size = U2(0.6, 0, 0, 20), Font = K.f.orta, TextSize = 15, Text = q[2], Parent = f })
-				K.yaz({ Position = U2(0, 12, 0, 26), Size = U2(0.7, 0, 0, 16), TextSize = 12, TextColor3 = C.soluk, Text = (q[3]:gsub("%%(%d)", "%%%1")), Parent = f })
+				local f = K.kutu({ Size = U2(1, 0, 0, 46), LayoutOrder = 1 + i, Parent = lis })
+				K.yaz({ Position = U2(0, 12, 0, 4), Size = U2(0.6, 0, 0, 20), Font = K.f.orta, TextSize = 15, Text = q[2], Parent = f })
+				K.yaz({ Position = U2(0, 12, 0, 24), Size = U2(0.7, 0, 0, 16), TextSize = 12, TextColor3 = C.soluk, Text = (q[3]:gsub("%%(%d)", "%%%1")), Parent = f })
 				K.yaz({ AnchorPoint = V2(1, 0), Position = U2(1, -66, 0, 0), Size = U2(0, 60, 1, 0), Font = K.f.kalin, TextSize = 20, TextXAlignment = TA.Right, Text = tostring(c.stats[q[1]]), Parent = f })
 				local a = K.dugme("+", { AnchorPoint = V2(1, 0.5), Position = U2(1, -6, 0.5, 0), Size = U2(0, 44, 0, 40), Parent = f }, function()
 					I.iste("puan", q[1])
@@ -1010,7 +1010,7 @@ end
 
 -- ══ harita ══
 PAN.harita = function()
-	Harita.panel(ic)
+	Harita.panel(ic, V2(cer.Size.X.Offset - 24, cer.Size.Y.Offset - 60))
 	yenile = nil
 end
 

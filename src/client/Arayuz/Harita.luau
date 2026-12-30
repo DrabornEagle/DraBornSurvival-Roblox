@@ -81,11 +81,9 @@ Run.Heartbeat:Connect(function(dt)
 	end
 	local p = I.yer()
 	local cx, cz = p.X // GOZ, p.Z // GOZ
-	if cx ~= q.cx or cz ~= q.cz then
-		q.hx, q.hz = cx, cz
-		if q.s == 0 or math.abs(cx - q.cx) > 6 then
-			q.s = 1
-		end
+	if q.s == 0 and (cx ~= q.cx or cz ~= q.cz) or q.s > 0 and math.abs(cx - q.gx) + math.abs(cz - q.gz) > 6 then
+		q.hx, q.hz, q.gx, q.gz = cx, cz, cx, cz
+		q.s = 1
 	end
 	if q.s > 0 then
 		-- iki satır hesapla, bitince hepsini birden göster
@@ -112,10 +110,12 @@ Run.Heartbeat:Connect(function(dt)
 		return
 	end
 	birik = 0
-	-- kaydırma
+	-- kaydırma (ölçekle: piksel altı, akıcı)
 	local w = 112
-	local ox, oz = (q.cx + 0.5) * GOZ - p.X, (q.cz + 0.5) * GOZ - p.Z
-	q.ic.Position = U2(0.5, ox / (N * GOZ) * w, 0.5, oz / (N * GOZ) * w)
+	if q.cx < 1e8 then
+		local ox, oz = (q.cx + 0.5) * GOZ - p.X, (q.cz + 0.5) * GOZ - p.Z
+		q.ic.Position = FS(0.5 + ox / (N * GOZ) * w / 100, 0.5 + oz / (N * GOZ) * w / 100)
+	end
 	local kam = workspace.CurrentCamera
 	local h = I.hrp()
 	local bk = if h then h.CFrame.LookVector else kam.CFrame.LookVector
@@ -198,8 +198,7 @@ local function tuvalKur(): Frame
 	return f
 end
 local ben: any = nil
-function M.panel(ic: Frame)
-	local b = ic.AbsoluteSize / K.olcek()
+function M.panel(ic: Frame, b: Vector2)
 	local boy = math.max(200, b.Y)
 	local yak = 1
 	local kap = y("ScrollingFrame", { Size = U2(0, math.min(boy * 1.45, b.X - 200), 1, 0), CanvasSize = U2(0, boy * 1.5, 0, boy * 1.5), ScrollBarThickness = 0, BackgroundColor3 = Color3.fromRGB(24, 62, 120), BackgroundTransparency = 0, ScrollingDirection = Enum.ScrollingDirection.XY, Active = true, Parent = ic })
